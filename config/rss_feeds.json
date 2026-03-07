@@ -1,0 +1,82 @@
+{
+  "local": [
+    {
+      "name": "NBC4 Washington NoVA",
+      "url": "https://www.nbcwashington.com/news/local/northern-virginia/?rss=y"
+    },
+    {
+      "name": "WTOP Local",
+      "url": "https://wtop.com/local/feed/"
+    },
+    {
+      "name": "FFXnow",
+      "url": "https://www.ffxnow.com/feed/"
+    },
+    {
+      "name": "ARLnow",
+      "url": "https://www.arlnow.com/feed/"
+    },
+    {
+      "name": "WUSA9",
+      "url": "https://www.wusa9.com/feeds/syndication/rss/news"
+    }
+  ],
+  "state": [
+    {
+      "name": "Virginia Mercury",
+      "url": "https://virginiamercury.com/feed/"
+    },
+    {
+      "name": "Daily Press",
+      "url": "https://www.dailypress.com/feed/"
+    },
+    {
+      "name": "Virginia Business",
+      "url": "https://virginiabusiness.com/feed/"
+    }
+  ],
+  "federal": [
+    {
+      "name": "NPR News",
+      "url": "https://feeds.npr.org/1001/rss.xml"
+    },
+    {
+      "name": "PBS NewsHour",
+      "url": "https://www.pbs.org/newshour/feeds/rss/headlines"
+    },
+    {
+      "name": "ABC News",
+      "url": "https://abcnews.go.com/abcnews/topstories"
+    },
+    {
+      "name": "NYT Top Stories",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml"
+    },
+    {
+      "name": "Fox News Politics",
+      "url": "https://moxie.foxnews.com/google-publisher/politics.xml"
+    },
+    {
+      "name": "Fox News Latest",
+      "url": "https://moxie.foxnews.com/google-publisher/latest.xml"
+    }
+  ],
+  "international": [
+    {
+      "name": "BBC World",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+    },
+    {
+      "name": "The Guardian World",
+      "url": "https://www.theguardian.com/world/rss"
+    },
+    {
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml"
+    },
+    {
+      "name": "France 24",
+      "url": "https://www.france24.com/en/rss"
+    }
+  ]
+}
