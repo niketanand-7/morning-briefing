@@ -1,0 +1,29 @@
+name: Daily Morning Briefing
+
+on:
+  schedule:
+    # 8 AM ET: 12:00 UTC during EDT (Mar-Nov), 13:00 UTC during EST (Nov-Mar)
+    - cron: '0 12 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  send-briefing:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run briefing
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+        run: python -m src.run_briefing
