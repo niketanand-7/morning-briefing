@@ -1,0 +1,66 @@
+{
+  "local": [
+    {
+      "name": "Patch Ashburn",
+      "url": "https://patch.com/virginia/ashburn/rss.xml"
+    },
+    {
+      "name": "Patch Leesburg",
+      "url": "https://patch.com/virginia/leesburg/rss.xml"
+    },
+    {
+      "name": "Loudoun Now",
+      "url": "https://www.loudounnow.com/feed"
+    }
+  ],
+  "state": [
+    {
+      "name": "Virginia Mercury",
+      "url": "https://virginiamercury.com/feed/"
+    },
+    {
+      "name": "Richmond Times-Dispatch",
+      "url": "https://richmond.com/search/?f=rss&t=article&l=25"
+    }
+  ],
+  "federal": [
+    {
+      "name": "CNN Top Stories",
+      "url": "http://rss.cnn.com/rss/cnn_topstories.rss"
+    },
+    {
+      "name": "CNN Politics",
+      "url": "http://rss.cnn.com/rss/cnn_allpolitics.rss"
+    },
+    {
+      "name": "Fox News Politics",
+      "url": "https://moxie.foxnews.com/google-publisher/politics.xml"
+    },
+    {
+      "name": "Fox News Latest",
+      "url": "https://moxie.foxnews.com/google-publisher/latest.xml"
+    },
+    {
+      "name": "Reuters Top News",
+      "url": "https://www.rss.reuters.com/news/topNews"
+    },
+    {
+      "name": "AP Top News",
+      "url": "https://rsshub.app/apnews/topics/apf-topnews"
+    }
+  ],
+  "international": [
+    {
+      "name": "Reuters World",
+      "url": "https://www.rss.reuters.com/news/worldNews"
+    },
+    {
+      "name": "BBC World",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+    },
+    {
+      "name": "AP World",
+      "url": "https://rsshub.app/apnews/topics/apf-international"
+    }
+  ]
+}
