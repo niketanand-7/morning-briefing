@@ -43,3 +43,20 @@ def get_premarket_data(tickers):
         except Exception:
             results.append({"ticker": symbol, "price": "N/A", "change_pct": "N/A"})
     return results
+
+
+def flag_movers(data):
+    for item in data:
+        if not isinstance(item["change_pct"], (int, float)):
+            item["flag"] = ""
+            continue
+        pct = abs(item["change_pct"])
+        if pct >= FLAG_THRESHOLD_MAJOR:
+            direction = "\U0001f534" if item["change_pct"] < 0 else "\U0001f7e2"
+            item["flag"] = f"{direction} \u26a0\ufe0f"
+        elif pct >= FLAG_THRESHOLD_MINOR:
+            direction = "\U0001f534" if item["change_pct"] < 0 else "\U0001f7e2"
+            item["flag"] = direction
+        else:
+            item["flag"] = ""
+    return data
