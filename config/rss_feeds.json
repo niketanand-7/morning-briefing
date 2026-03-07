@@ -1,16 +1,24 @@
 {
   "local": [
     {
-      "name": "Patch Ashburn",
-      "url": "https://patch.com/virginia/ashburn/rss.xml"
+      "name": "NBC4 Washington NoVA",
+      "url": "https://www.nbcwashington.com/news/local/northern-virginia/?rss=y"
     },
     {
-      "name": "Patch Leesburg",
-      "url": "https://patch.com/virginia/leesburg/rss.xml"
+      "name": "WTOP Local",
+      "url": "https://wtop.com/local/feed/"
     },
     {
-      "name": "Loudoun Now",
-      "url": "https://www.loudounnow.com/feed"
+      "name": "FFXnow",
+      "url": "https://www.ffxnow.com/feed/"
+    },
+    {
+      "name": "ARLnow",
+      "url": "https://www.arlnow.com/feed/"
+    },
+    {
+      "name": "WUSA9",
+      "url": "https://www.wusa9.com/feeds/syndication/rss/news"
     }
   ],
   "state": [
@@ -19,18 +27,30 @@
       "url": "https://virginiamercury.com/feed/"
     },
     {
-      "name": "Richmond Times-Dispatch",
-      "url": "https://richmond.com/search/?f=rss&t=article&l=25"
+      "name": "Daily Press",
+      "url": "https://www.dailypress.com/feed/"
+    },
+    {
+      "name": "Virginia Business",
+      "url": "https://virginiabusiness.com/feed/"
     }
   ],
   "federal": [
     {
-      "name": "CNN Top Stories",
-      "url": "http://rss.cnn.com/rss/cnn_topstories.rss"
+      "name": "NPR News",
+      "url": "https://feeds.npr.org/1001/rss.xml"
     },
     {
-      "name": "CNN Politics",
-      "url": "http://rss.cnn.com/rss/cnn_allpolitics.rss"
+      "name": "PBS NewsHour",
+      "url": "https://www.pbs.org/newshour/feeds/rss/headlines"
+    },
+    {
+      "name": "ABC News",
+      "url": "https://abcnews.go.com/abcnews/topstories"
+    },
+    {
+      "name": "NYT Top Stories",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml"
     },
     {
       "name": "Fox News Politics",
@@ -39,28 +59,24 @@
     {
       "name": "Fox News Latest",
       "url": "https://moxie.foxnews.com/google-publisher/latest.xml"
-    },
-    {
-      "name": "Reuters Top News",
-      "url": "https://www.rss.reuters.com/news/topNews"
-    },
-    {
-      "name": "AP Top News",
-      "url": "https://rsshub.app/apnews/topics/apf-topnews"
     }
   ],
   "international": [
-    {
-      "name": "Reuters World",
-      "url": "https://www.rss.reuters.com/news/worldNews"
-    },
     {
       "name": "BBC World",
       "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
     },
     {
-      "name": "AP World",
-      "url": "https://rsshub.app/apnews/topics/apf-international"
+      "name": "The Guardian World",
+      "url": "https://www.theguardian.com/world/rss"
+    },
+    {
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml"
+    },
+    {
+      "name": "France 24",
+      "url": "https://www.france24.com/en/rss"
     }
   ]
 }
