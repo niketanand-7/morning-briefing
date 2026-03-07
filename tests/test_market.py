@@ -1,6 +1,7 @@
 # tests/test_market.py
 from unittest.mock import patch, MagicMock
-from src.market import get_futures, get_premarket_data
+from src.market import get_futures, get_premarket_data, flag_movers
+from src.config import FLAG_THRESHOLD_MINOR, FLAG_THRESHOLD_MAJOR
 
 
 def test_get_futures_returns_all_three():
@@ -70,3 +71,50 @@ def test_get_premarket_data_returns_na_on_failure():
     assert result[0]["ticker"] == "AAPL"
     assert result[0]["price"] == "N/A"
     assert result[0]["change_pct"] == "N/A"
+
+
+class TestFlagMovers:
+    def test_no_flag_below_minor_threshold(self):
+        data = [{"ticker": "AAPL", "price": 150.0, "change_pct": 1.0}]
+        result = flag_movers(data)
+        assert result[0]["flag"] == ""
+
+    def test_green_flag_for_positive_minor_move(self):
+        data = [{"ticker": "TSLA", "price": 300.0, "change_pct": 4.0}]
+        result = flag_movers(data)
+        assert "\U0001f7e2" in result[0]["flag"]  # green circle
+        assert "\u26a0" not in result[0]["flag"]   # no warning
+
+    def test_red_flag_for_negative_minor_move(self):
+        data = [{"ticker": "PLTR", "price": 45.0, "change_pct": -3.5}]
+        result = flag_movers(data)
+        assert "\U0001f534" in result[0]["flag"]  # red circle
+        assert "\u26a0" not in result[0]["flag"]
+
+    def test_green_alert_for_positive_major_move(self):
+        data = [{"ticker": "TSLA", "price": 310.0, "change_pct": 6.0}]
+        result = flag_movers(data)
+        assert "\U0001f7e2" in result[0]["flag"]
+        assert "\u26a0" in result[0]["flag"]
+
+    def test_red_alert_for_negative_major_move(self):
+        data = [{"ticker": "PLTR", "price": 40.0, "change_pct": -7.0}]
+        result = flag_movers(data)
+        assert "\U0001f534" in result[0]["flag"]
+        assert "\u26a0" in result[0]["flag"]
+
+    def test_mutates_and_returns_original_list(self):
+        data = [{"ticker": "AAPL", "price": 150.0, "change_pct": 1.0}]
+        result = flag_movers(data)
+        assert result is data
+
+    def test_handles_mixed_movers(self):
+        data = [
+            {"ticker": "AAPL", "price": 150.0, "change_pct": 1.0},
+            {"ticker": "TSLA", "price": 300.0, "change_pct": 4.5},
+            {"ticker": "PLTR", "price": 40.0, "change_pct": -6.0},
+        ]
+        result = flag_movers(data)
+        assert result[0]["flag"] == ""
+        assert result[1]["flag"] != ""
+        assert result[2]["flag"] != ""
