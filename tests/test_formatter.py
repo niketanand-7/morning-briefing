@@ -105,6 +105,27 @@ class TestFormatMarketMessage:
         result = format_market_message(futures, portfolio, {})
         assert "\u2192" not in result
 
+    def test_handles_na_futures(self):
+        futures = {
+            "S&P 500": {"price": "N/A", "change_pct": "N/A"},
+            "Nasdaq": {"price": 18000, "change_pct": -0.5},
+        }
+        result = format_market_message(futures, [], {})
+        assert "S&P 500 N/A" in result
+        assert "Nasdaq" in result
+        assert "-0.5%" in result
+
+    def test_handles_na_portfolio_item(self):
+        futures = {"S&P 500": {"price": 5000, "change_pct": 0.3}}
+        portfolio = [
+            {"ticker": "AAPL", "price": "N/A", "change_pct": "N/A"},
+            {"ticker": "GOOGL", "price": 170.0, "change_pct": 1.1, "flag": ""},
+        ]
+        result = format_market_message(futures, portfolio, {})
+        assert "AAPL" in result
+        assert "GOOGL" in result
+        assert "$170.0" in result
+
     def test_empty_portfolio(self):
         futures = {"S&P 500": {"price": 5000, "change_pct": 0.3}}
         result = format_market_message(futures, [], {})

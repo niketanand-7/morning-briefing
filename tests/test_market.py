@@ -108,6 +108,15 @@ class TestFlagMovers:
         result = flag_movers(data)
         assert result is data
 
+    def test_skips_na_change_pct(self):
+        data = [
+            {"ticker": "AAPL", "price": "N/A", "change_pct": "N/A"},
+            {"ticker": "TSLA", "price": 300.0, "change_pct": 4.5},
+        ]
+        result = flag_movers(data)
+        assert result[0]["flag"] == ""
+        assert result[1]["flag"] != ""
+
     def test_handles_mixed_movers(self):
         data = [
             {"ticker": "AAPL", "price": 150.0, "change_pct": 1.0},

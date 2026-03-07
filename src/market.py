@@ -47,6 +47,9 @@ def get_premarket_data(tickers):
 
 def flag_movers(data):
     for item in data:
+        if not isinstance(item["change_pct"], (int, float)):
+            item["flag"] = ""
+            continue
         pct = abs(item["change_pct"])
         if pct >= FLAG_THRESHOLD_MAJOR:
             direction = "\U0001f534" if item["change_pct"] < 0 else "\U0001f7e2"
