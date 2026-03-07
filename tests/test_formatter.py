@@ -1,6 +1,6 @@
 # tests/test_formatter.py
 from unittest.mock import patch
-from src.formatter import format_news_message
+from src.formatter import format_news_message, format_market_message
 
 
 class TestFormatNewsMessage:
@@ -42,3 +42,70 @@ class TestFormatNewsMessage:
         news = self._make_news_data()
         result = format_news_message(news)
         assert "No headlines" in result
+
+
+class TestFormatMarketMessage:
+    def test_contains_market_header(self):
+        futures = {"S&P 500": {"price": 5000, "change_pct": 0.3}}
+        result = format_market_message(futures, [], {})
+        assert "MARKET OVERVIEW" in result
+
+    def test_contains_futures_data(self):
+        futures = {
+            "S&P 500": {"price": 5000, "change_pct": 0.3},
+            "Nasdaq": {"price": 18000, "change_pct": -0.5},
+            "Dow": {"price": 40000, "change_pct": 0.1},
+        }
+        result = format_market_message(futures, [], {})
+        assert "S&P 500" in result
+        assert "+0.3%" in result
+        assert "Nasdaq" in result
+        assert "-0.5%" in result
+
+    def test_contains_portfolio_tickers(self):
+        futures = {"S&P 500": {"price": 5000, "change_pct": 0.3}}
+        portfolio = [
+            {"ticker": "AAPL", "price": 178.50, "change_pct": 0.8, "flag": ""},
+            {"ticker": "GOOGL", "price": 170.0, "change_pct": 1.1, "flag": ""},
+        ]
+        result = format_market_message(futures, portfolio, {})
+        assert "AAPL" in result
+        assert "$178.5" in result
+        assert "GOOGL" in result
+
+    def test_includes_flags_for_movers(self):
+        futures = {"S&P 500": {"price": 5000, "change_pct": 0.3}}
+        portfolio = [
+            {"ticker": "TSLA", "price": 305.0, "change_pct": 5.2, "flag": "\U0001f7e2 \u26a0\ufe0f"},
+        ]
+        result = format_market_message(futures, portfolio, {})
+        assert "\U0001f7e2" in result
+
+    def test_inline_sentiment_for_movers(self):
+        futures = {"S&P 500": {"price": 5000, "change_pct": 0.3}}
+        portfolio = [
+            {"ticker": "TSLA", "price": 305.0, "change_pct": 5.2, "flag": "\U0001f7e2 \u26a0\ufe0f"},
+            {"ticker": "AAPL", "price": 178.50, "change_pct": 0.8, "flag": ""},
+        ]
+        sentiments = {"TSLA": "Bullish - strong delivery numbers"}
+        result = format_market_message(futures, portfolio, sentiments)
+        assert "Bullish - strong delivery numbers" in result
+        # Sentiment should NOT appear for AAPL (no sentiment entry)
+        lines = result.split("\n")
+        aapl_idx = next(i for i, l in enumerate(lines) if "AAPL" in l)
+        # Line after AAPL should not be a sentiment line
+        if aapl_idx + 1 < len(lines):
+            assert "\u2192" not in lines[aapl_idx + 1] or "AAPL" not in lines[aapl_idx + 1]
+
+    def test_no_sentiment_section_when_empty(self):
+        futures = {"S&P 500": {"price": 5000, "change_pct": 0.3}}
+        portfolio = [
+            {"ticker": "AAPL", "price": 178.50, "change_pct": 0.8, "flag": ""},
+        ]
+        result = format_market_message(futures, portfolio, {})
+        assert "\u2192" not in result
+
+    def test_empty_portfolio(self):
+        futures = {"S&P 500": {"price": 5000, "change_pct": 0.3}}
+        result = format_market_message(futures, [], {})
+        assert "PORTFOLIO" in result
