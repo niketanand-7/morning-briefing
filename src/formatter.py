@@ -1,14 +1,7 @@
 # src/formatter.py
 from datetime import datetime
-from src.config import ALL_NEWS_CATEGORIES
+from src.config import ALL_NEWS_CATEGORIES, CATEGORY_LABELS
 from src.news import format_news_section
-
-CATEGORY_LABELS = {
-    "local": "LOCAL (Loudoun/NoVA)",
-    "state": "VIRGINIA",
-    "federal": "FEDERAL/NATIONAL",
-    "international": "INTERNATIONAL",
-}
 
 
 def format_news_message(news_data):

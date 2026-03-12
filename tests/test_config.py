@@ -43,7 +43,7 @@ def test_load_preferences_returns_categories_from_file(tmp_path):
 def test_load_preferences_defaults_when_file_missing(tmp_path):
     with patch("src.config.CONFIG_DIR", tmp_path):
         result = load_preferences()
-    assert result["news_categories"] == ALL_NEWS_CATEGORIES
+    assert result["news_categories"] == list(ALL_NEWS_CATEGORIES)
 
 
 def test_load_preferences_defaults_when_key_missing(tmp_path):
@@ -51,7 +51,7 @@ def test_load_preferences_defaults_when_key_missing(tmp_path):
     prefs.write_text(json.dumps({"other_key": "value"}))
     with patch("src.config.CONFIG_DIR", tmp_path):
         result = load_preferences()
-    assert result["news_categories"] == ALL_NEWS_CATEGORIES
+    assert result["news_categories"] == list(ALL_NEWS_CATEGORIES)
 
 
 def test_load_preferences_defaults_on_invalid_json(tmp_path):
@@ -59,7 +59,7 @@ def test_load_preferences_defaults_on_invalid_json(tmp_path):
     prefs.write_text("not valid json{{{")
     with patch("src.config.CONFIG_DIR", tmp_path):
         result = load_preferences()
-    assert result["news_categories"] == ALL_NEWS_CATEGORIES
+    assert result["news_categories"] == list(ALL_NEWS_CATEGORIES)
 
 
 def test_load_preferences_filters_invalid_category_names(tmp_path):
@@ -75,7 +75,7 @@ def test_load_preferences_defaults_when_not_a_list(tmp_path):
     prefs.write_text(json.dumps({"news_categories": "federal"}))
     with patch("src.config.CONFIG_DIR", tmp_path):
         result = load_preferences()
-    assert result["news_categories"] == ALL_NEWS_CATEGORIES
+    assert result["news_categories"] == list(ALL_NEWS_CATEGORIES)
 
 
 def test_load_preferences_returns_empty_list_when_all_invalid(tmp_path):

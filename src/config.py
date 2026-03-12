@@ -21,8 +21,14 @@ FLAG_THRESHOLD_MAJOR = 5.0  # >5% = alert + explanation
 
 logger = logging.getLogger(__name__)
 
-ALL_NEWS_CATEGORIES = ["local", "state", "federal", "international"]
+ALL_NEWS_CATEGORIES = ("local", "state", "federal", "international")
 CATEGORY_MAX_PER_FEED = {"local": 3, "state": 2, "federal": 2, "international": 2}
+CATEGORY_LABELS = {
+    "local": "LOCAL (Loudoun/NoVA)",
+    "state": "VIRGINIA",
+    "federal": "FEDERAL/NATIONAL",
+    "international": "INTERNATIONAL",
+}
 
 
 def load_preferences():
