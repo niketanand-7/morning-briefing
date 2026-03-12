@@ -1,18 +1,28 @@
 # src/formatter.py
 from datetime import datetime
+from src.config import ALL_NEWS_CATEGORIES
 from src.news import format_news_section
+
+CATEGORY_LABELS = {
+    "local": "LOCAL (Loudoun/NoVA)",
+    "state": "VIRGINIA",
+    "federal": "FEDERAL/NATIONAL",
+    "international": "INTERNATIONAL",
+}
 
 
 def format_news_message(news_data):
     today = datetime.now().strftime("%b %d, %Y")
     header = f"{'=' * 30}\nDAILY BRIEFING \u2014 {today}\n{'=' * 30}"
 
-    sections = [
-        format_news_section("LOCAL (Loudoun/NoVA)", news_data["local"]["headlines"]),
-        format_news_section("VIRGINIA", news_data["state"]["headlines"]),
-        format_news_section("FEDERAL/NATIONAL", news_data["federal"]["headlines"]),
-        format_news_section("INTERNATIONAL", news_data["international"]["headlines"]),
-    ]
+    sections = []
+    for cat in ALL_NEWS_CATEGORIES:
+        if cat in news_data:
+            label = CATEGORY_LABELS[cat]
+            sections.append(format_news_section(label, news_data[cat]["headlines"]))
+
+    if not sections:
+        return header
 
     return header + "\n\n" + "\n\n".join(sections)
 
