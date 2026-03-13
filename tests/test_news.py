@@ -210,6 +210,32 @@ class TestFetchAllNews:
             result = fetch_all_news()
         assert set(result.keys()) == {"local", "state", "federal", "international"}
 
+    def test_fetches_only_requested_categories(self):
+        with patch("src.news.fetch_category") as mock_cat:
+            mock_cat.return_value = {"headlines": [], "sources": []}
+            result = fetch_all_news(categories=["federal", "international"])
+        assert set(result.keys()) == {"federal", "international"}
+
+    def test_uses_correct_max_per_feed_per_category(self):
+        with patch("src.news.fetch_category") as mock_cat:
+            mock_cat.return_value = {"headlines": [], "sources": []}
+            fetch_all_news(categories=["local", "federal"])
+        calls = {c.args[0]: c.kwargs.get("max_per_feed", c.args[1] if len(c.args) > 1 else 3) for c in mock_cat.call_args_list}
+        assert calls["local"] == 3
+        assert calls["federal"] == 2
+
+    def test_defaults_to_all_categories_when_none(self):
+        with patch("src.news.fetch_category") as mock_cat:
+            mock_cat.return_value = {"headlines": [], "sources": []}
+            result = fetch_all_news(categories=None)
+        assert set(result.keys()) == {"local", "state", "federal", "international"}
+
+    def test_empty_categories_returns_empty_dict(self):
+        with patch("src.news.fetch_category") as mock_cat:
+            result = fetch_all_news(categories=[])
+        mock_cat.assert_not_called()
+        assert result == {}
+
     def test_each_category_has_headlines_and_sources_keys(self):
         with patch("src.news.fetch_category") as mock_cat:
             mock_cat.return_value = {"headlines": [{"title": "X"}], "sources": []}

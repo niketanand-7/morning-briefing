@@ -4,7 +4,7 @@ from time import mktime
 
 import feedparser
 
-from src.config import load_feeds
+from src.config import load_feeds, ALL_NEWS_CATEGORIES, CATEGORY_MAX_PER_FEED
 
 logger = logging.getLogger(__name__)
 
@@ -75,12 +75,12 @@ def fetch_category(category, max_per_feed=3):
     return {"headlines": all_headlines, "sources": sources}
 
 
-def fetch_all_news():
+def fetch_all_news(categories=None):
+    if categories is None:
+        categories = ALL_NEWS_CATEGORIES
     return {
-        "local": fetch_category("local", max_per_feed=3),
-        "state": fetch_category("state", max_per_feed=2),
-        "federal": fetch_category("federal", max_per_feed=2),
-        "international": fetch_category("international", max_per_feed=2),
+        cat: fetch_category(cat, max_per_feed=CATEGORY_MAX_PER_FEED.get(cat, 2))
+        for cat in categories
     }
 
 

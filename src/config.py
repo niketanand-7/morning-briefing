@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -17,6 +18,43 @@ DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL")
 BRIEFING_HOUR = 8  # 8 AM ET
 FLAG_THRESHOLD_MINOR = 3.0  # >3% = colored emoji
 FLAG_THRESHOLD_MAJOR = 5.0  # >5% = alert + explanation
+
+logger = logging.getLogger(__name__)
+
+ALL_NEWS_CATEGORIES = ("local", "state", "federal", "international")
+CATEGORY_MAX_PER_FEED = {"local": 3, "state": 2, "federal": 2, "international": 2}
+CATEGORY_LABELS = {
+    "local": "LOCAL (Loudoun/NoVA)",
+    "state": "VIRGINIA",
+    "federal": "FEDERAL/NATIONAL",
+    "international": "INTERNATIONAL",
+}
+
+
+def load_preferences():
+    path = CONFIG_DIR / "preferences.json"
+    try:
+        with open(path) as f:
+            data = json.load(f)
+    except FileNotFoundError:
+        return {"news_categories": list(ALL_NEWS_CATEGORIES)}
+    except (json.JSONDecodeError, ValueError):
+        logger.warning("Invalid preferences.json, using defaults")
+        return {"news_categories": list(ALL_NEWS_CATEGORIES)}
+
+    categories = data.get("news_categories")
+    if not isinstance(categories, list):
+        logger.warning("news_categories is not a list, using defaults")
+        return {"news_categories": list(ALL_NEWS_CATEGORIES)}
+
+    valid = []
+    for cat in categories:
+        if cat in ALL_NEWS_CATEGORIES:
+            valid.append(cat)
+        else:
+            logger.warning("Unknown news category: %s", cat)
+
+    return {"news_categories": valid}
 
 
 def load_tickers():

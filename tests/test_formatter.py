@@ -43,6 +43,33 @@ class TestFormatNewsMessage:
         result = format_news_message(news)
         assert "No headlines" in result
 
+    def test_renders_only_categories_present_in_data(self):
+        news = {
+            "federal": {"headlines": [{"title": "DC News", "link": "https://ex.com/1", "source": "NPR"}], "sources": []},
+            "international": {"headlines": [{"title": "World News", "link": "https://ex.com/2", "source": "BBC"}], "sources": []},
+        }
+        result = format_news_message(news)
+        assert "FEDERAL" in result
+        assert "INTERNATIONAL" in result
+        assert "LOCAL" not in result
+        assert "VIRGINIA" not in result
+
+    def test_preserves_canonical_category_order(self):
+        # Pass categories in reverse order — output should still be canonical
+        news = {
+            "international": {"headlines": [{"title": "World", "link": "https://ex.com/1", "source": "BBC"}], "sources": []},
+            "local": {"headlines": [{"title": "Local", "link": "https://ex.com/2", "source": "Patch"}], "sources": []},
+        }
+        result = format_news_message(news)
+        local_pos = result.index("LOCAL")
+        intl_pos = result.index("INTERNATIONAL")
+        assert local_pos < intl_pos
+
+    def test_handles_empty_news_data(self):
+        result = format_news_message({})
+        assert "DAILY BRIEFING" in result
+        assert "LOCAL" not in result
+
 
 class TestFormatMarketMessage:
     def test_contains_market_header(self):
